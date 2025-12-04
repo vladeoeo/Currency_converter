@@ -1,0 +1,35 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Currency_converter.ViewModels"
+             x:Class="Currency_converter.MainPage">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout Padding="20" Spacing="15">
+
+        <Label Text="Дата курса:" />
+        <DatePicker Date="{Binding SelectedDate}" />
+        <Label Text="{Binding ActualRateDate}" FontAttributes="Bold" />
+        
+        
+        <Label Text="Из валюты:" />
+        <Picker ItemsSource="{Binding Currencies}" ItemDisplayBinding="{Binding CharCode}"
+                SelectedItem="{Binding FromCurrency}" />
+
+        <Label Text="В валюту:" />
+        <Picker ItemsSource="{Binding Currencies}" ItemDisplayBinding="{Binding CharCode}"
+                SelectedItem="{Binding ToCurrency}" />
+
+        <Label Text="Сумма:" />
+        <Entry x:Name="FromValue" Text="{Binding FromValue}" Keyboard="Numeric" />
+
+        <Label Text="Результат:" />
+        <Entry x:Name="ToValue" Text="{Binding ToValue}" />
+
+        
+        <Label Text="{Binding LastRequestUrl}" FontAttributes="Italic" FontSize="10" />
+
+    </StackLayout>
+</ContentPage>
